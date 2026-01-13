@@ -45,7 +45,7 @@ bun run build
 
 * `vite.config.ts`
 * `index.html`
-* `src/main.tsx`, `src/App.tsx`
+* `src/main.tsx`, `src/app.tsx`
 
 **Definition of done:** `bun run dev` loads a Preact app and `bun run build` completes without errors.
 
