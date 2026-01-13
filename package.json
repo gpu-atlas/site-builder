@@ -1,9 +1,12 @@
 {
     "name": "@gpu-atlas/site-builder",
-    "module": "src/index.ts",
-    "type": "module",
     "private": true,
+    "version": "0.0.0",
+    "type": "module",
     "scripts": {
+        "dev": "vite",
+        "build": "tsc -b && vite build",
+        "preview": "vite preview",
         "prepare": "lefthook install",
         "test": "bun test",
         "test:coverage": "bun test --coverage --coverage-reporter=lcov",
@@ -15,8 +18,14 @@
         "lint:md:fix": "remark . --output",
         "check-types": "tsc --noEmit"
     },
-    "dependencies": {},
+    "dependencies": {
+        "preact": "^10.27.2"
+    },
     "devDependencies": {
+        "@preact/preset-vite": "^2.10.2",
+        "@types/node": "^24.10.1",
+        "typescript": "~5.9.3",
+        "vite": "npm:rolldown-vite@7.2.5",
         "@biomejs/biome": "^2.3.11",
         "@commitlint/cli": "^20.3.1",
         "@commitlint/config-conventional": "^20.3.1",
@@ -26,8 +35,10 @@
         "remark-lint-maximum-line-length": "^4.1.1",
         "remark-lint-no-dead-urls": "^2.0.1",
         "remark-lint-no-literal-urls": "^4.0.1",
-        "remark-preset-lint-recommended": "^7.0.1",
-        "typescript": "^5.9.3"
+        "remark-preset-lint-recommended": "^7.0.1"
     },
-    "peerDependencies": {}
+    "peerDependencies": {},
+    "overrides": {
+        "vite": "npm:rolldown-vite@7.2.5"
+    }
 }
